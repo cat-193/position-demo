@@ -150,6 +150,11 @@ main {
     overflow-y: scroll;
 }
 
+.sticky-container .box {
+    display: block;
+    width: 100%;
+}
+
 .box-sticky {
     background: #9f7aea;
     position: sticky;
