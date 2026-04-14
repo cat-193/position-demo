@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Position - Интерактивное руководство</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CSS Position: Полное руководство</h1>
+        <p>Изучите все о позиционировании элементов в CSS</p>
+    </header>
+
+    <nav>
+        <a href="#theory">Теория</a>
+        <a href="#examples">Примеры</a>
+        <a href="#playground">Площадка</a>
+        <a href="#real-world">Реальные кейсы</a>
+    </nav>
+
+    <main>
+        <section id="theory" class="section">
+            <h2>Теория</h2>
+
+            <div class="theory-card">
+                <h3>position: static</h3>
+                <p>Значение по умолчанию. Элемент позиционируется в обычном потоке документа. Свойства top, right, bottom, left и z-index не работают.</p>
+                <div class="code-block">position: static;</div>
+            </div>
+
+            <div class="theory-card">
+                <h3>position: relative</h3>
+                <p>Элемент позиционируется относительно своего обычного положения. Можно сдвинуть с помощью top, right, bottom, left. Место в потоке документа сохраняется.</p>
+                <div class="code-block">position: relative;<br>top: 20px;<br>left: 30px;</div>
+            </div>
+
+            <div class="theory-card">
+                <h3>position: absolute</h3>
+                <p>Элемент удаляется из потока документа и позиционируется относительно ближайшего позиционированного предка (не static). Если такого нет — относительно viewport.</p>
+                <div class="code-block">position: absolute;<br>top: 0;<br>right: 0;</div>
+            </div>
+
+            <div class="theory-card">
+                <h3>position: fixed</h3>
+                <p>Элемент удаляется из потока и позиционируется относительно viewport. Остается на месте при прокрутке страницы.</p>
+                <div class="code-block">position: fixed;<br>bottom: 20px;<br>right: 20px;</div>
+            </div>
+
+            <div class="theory-card">
+                <h3>position: sticky</h3>
+                <p>Гибрид relative и fixed. Элемент ведет себя как relative до достижения порога прокрутки, затем становится fixed.</p>
+                <div class="code-block">position: sticky;<br>top: 0;</div>
+            </div>
+        </section>
+
+        <section id="examples" class="section">
+            <h2>Визуальные примеры</h2>
+
+            <div class="example-container">
+                <h3>Static (по умолчанию)</h3>
+                <div class="demo-box">
+                    <div class="box box-static">Static</div>
+                    <div class="box">Обычный блок</div>
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Relative</h3>
+                <div class="demo-box">
+                    <div class="box">Обычный блок</div>
+                    <div class="box box-relative">Relative (сдвинут)</div>
+                    <div class="box">Обычный блок</div>
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Absolute</h3>
+                <div class="demo-box relative-parent">
+                    <div class="box">Обычный блок</div>
+                    <div class="box box-absolute">Absolute</div>
+                    <div class="box">Обычный блок</div>
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>Fixed</h3>
+                <p>Кнопка в правом нижнем углу экрана — пример fixed</p>
+            </div>
+
+            <div class="example-container">
+                <h3>Sticky</h3>
+                <div class="demo-box sticky-container">
+                    <div class="box box-sticky">Sticky (прокрутите)</div>
+                    <div class="box">Контент</div>
+                    <div class="box">Контент</div>
+                    <div class="box">Контент</div>
+                    <div class="box">Контент</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="playground" class="section">
+            <h2>Интерактивная площадка</h2>
+            <p>Экспериментируйте с position в реальном времени!</p>
+
+            <div class="playground-container">
+                <div class="controls">
+                    <div class="control-group">
+                        <label>Position:</label>
+                        <select id="positionSelect">
+                            <option value="static">static</option>
+                            <option value="relative">relative</option>
+                            <option value="absolute">absolute</option>
+                            <option value="fixed">fixed</option>
+                            <option value="sticky">sticky</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Top: <span id="topValue">0</span>px</label>
+                        <input type="range" id="topRange" min="-100" max="100" value="0">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Right: <span id="rightValue">0</span>px</label>
+                        <input type="range" id="rightRange" min="-100" max="100" value="0">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Bottom: <span id="bottomValue">0</span>px</label>
+                        <input type="range" id="bottomRange" min="-100" max="100" value="0">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Left: <span id="leftValue">0</span>px</label>
+                        <input type="range" id="leftRange" min="-100" max="100" value="0">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Z-index: <span id="zIndexValue">0</span></label>
+                        <input type="range" id="zIndexRange" min="-5" max="10" value="0">
+                    </div>
+
+                    <button id="resetBtn">Сбросить</button>
+                </div>
+
+                <div class="playground-demo">
+                    <div class="playground-parent">
+                        <div class="playground-sibling">Соседний элемент 1</div>
+                        <div class="playground-box" id="playgroundBox">
+                            Управляемый элемент
+                        </div>
+                        <div class="playground-sibling">Соседний элемент 2</div>
+                    </div>
+                    <div class="code-output" id="codeOutput">
+                        position: static;
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="real-world" class="section">
+            <h2>Примеры из реальной разработки</h2>
+
+            <div class="real-example">
+                <h3>1. Модальное окно (fixed + absolute)</h3>
+                <button class="demo-btn" onclick="openModal()">Открыть модальное окно</button>
+                <div class="code-block">
+.modal-overlay {<br>
+&nbsp;&nbsp;position: fixed;<br>
+&nbsp;&nbsp;top: 0; left: 0;<br>
+&nbsp;&nbsp;width: 100%; height: 100%;<br>
+&nbsp;&nbsp;background: rgba(0,0,0,0.5);<br>
+}<br><br>
+.modal-content {<br>
+&nbsp;&nbsp;position: absolute;<br>
+&nbsp;&nbsp;top: 50%; left: 50%;<br>
+&nbsp;&nbsp;transform: translate(-50%, -50%);<br>
+}
+                </div>
+            </div>
+
+            <div class="real-example">
+                <h3>2. Sticky навигация</h3>
+                <p>Навигация вверху страницы — пример sticky position</p>
+                <div class="code-block">
+nav {<br>
+&nbsp;&nbsp;position: sticky;<br>
+&nbsp;&nbsp;top: 0;<br>
+&nbsp;&nbsp;z-index: 100;<br>
+}
+                </div>
+            </div>
+
+            <div class="real-example">
+                <h3>3. Бейдж на иконке (absolute)</h3>
+                <div class="badge-demo">
+                    <div class="icon-container">
+                        <span class="icon">🔔</span>
+                        <span class="badge">5</span>
+                    </div>
+                </div>
+                <div class="code-block">
+.icon-container {<br>
+&nbsp;&nbsp;position: relative;<br>
+}<br><br>
+.badge {<br>
+&nbsp;&nbsp;position: absolute;<br>
+&nbsp;&nbsp;top: -8px;<br>
+&nbsp;&nbsp;right: -8px;<br>
+}
+                </div>
+            </div>
+
+            <div class="real-example">
+                <h3>4. Tooltip (absolute)</h3>
+                <div class="tooltip-demo">
+                    <button class="tooltip-trigger">Наведите курсор
+                        <span class="tooltip">Это всплывающая подсказка!</span>
+                    </button>
+                </div>
+                <div class="code-block">
+.tooltip-trigger {<br>
+&nbsp;&nbsp;position: relative;<br>
+}<br><br>
+.tooltip {<br>
+&nbsp;&nbsp;position: absolute;<br>
+&nbsp;&nbsp;bottom: 100%;<br>
+&nbsp;&nbsp;left: 50%;<br>
+&nbsp;&nbsp;transform: translateX(-50%);<br>
+}
+                </div>
+            </div>
+
+            <div class="real-example">
+                <h3>5. Кнопка "Наверх" (fixed)</h3>
+                <p>Кнопка в правом нижнем углу — классический пример fixed</p>
+                <div class="code-block">
+.scroll-to-top {<br>
+&nbsp;&nbsp;position: fixed;<br>
+&nbsp;&nbsp;bottom: 20px;<br>
+&nbsp;&nbsp;right: 20px;<br>
+&nbsp;&nbsp;z-index: 1000;<br>
+}
+                </div>
+            </div>
+
+            <div class="real-example">
+                <h3>6. Оверлей изображения (absolute)</h3>
+                <div class="image-overlay-demo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%234a90e2' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20'%3EИзображение%3C/text%3E%3C/svg%3E" alt="Demo">
+                    <div class="overlay">
+                        <p>Текст поверх изображения</p>
+                    </div>
+                </div>
+                <div class="code-block">
+.image-container {<br>
+&nbsp;&nbsp;position: relative;<br>
+}<br><br>
+.overlay {<br>
+&nbsp;&nbsp;position: absolute;<br>
+&nbsp;&nbsp;top: 0; left: 0;<br>
+&nbsp;&nbsp;width: 100%; height: 100%;<br>
+}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Создано для изучения CSS Position | 2026</p>
+    </footer>
+
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">↑</button>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3>Модальное окно</h3>
+            <p>Это пример модального окна с использованием position: fixed для оверлея и position: absolute для центрирования контента.</p>
+            <p>Оверлей покрывает весь экран, а контент центрируется с помощью absolute positioning и transform.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
